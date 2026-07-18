@@ -1,0 +1,292 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Header */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i,
+.logo h2{
+    color:#fbbf24;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#fbbf24;
+}
+
+.cart-icon{
+    position:relative;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.cart-icon span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+/* Hero */
+
+.hero{
+    text-align:center;
+    padding:60px 20px 20px;
+}
+
+.hero h1{
+    font-size:58px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    font-size:22px;
+}
+
+/* ==========================
+   3D Circular Carousel
+========================== */
+
+.carousel-section{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin:70px 0;
+    perspective:1800px;
+}
+
+.carousel-container{
+    width:900px;
+    height:420px;
+    position:relative;
+    overflow:visible;
+}
+
+.carousel{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 1s ease;
+}
+
+.card{
+    position:absolute;
+    left:50%;
+    top:50%;
+
+    width:170px;
+    height:250px;
+
+    margin-left:-85px;
+    margin-top:-125px;
+
+    transition:all .8s ease;
+
+    opacity:.45;
+    filter:blur(2px);
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+
+    -webkit-box-reflect: below 5px
+linear-gradient(
+    transparent,
+    rgba(255,255,255,0.03),
+    rgba(0,0,0,0.15)
+);
+
+    transition:.6s;
+}
+
+.card img:hover{
+    transform:scale(1.05);
+}
+
+.card.active{
+    opacity:1;
+    filter:blur(0);
+    z-index:100;
+}
+
+.card h3,
+.card p{
+    display:none;
+}
+
+.nav-btn{
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background:#fbbf24;
+    color:#111827;
+    font-size:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    transform:scale(1.1);
+}
+
+
+/* Product */
+
+#product-details{
+    width:900px;
+    margin:40px auto;
+    text-align:center;
+}
+
+#product-details img{
+    width:280px;
+    border-radius:20px;
+}
+
+#product-details h2{
+    margin-top:20px;
+    font-size:36px;
+}
+
+#product-details h3{
+    color:#fbbf24;
+    margin-top:10px;
+    font-size:28px;
+}
+
+#product-details button{
+    margin-top:25px;
+    padding:14px 35px;
+    border:none;
+    border-radius:12px;
+    background:#fbbf24;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* Cart */
+
+.cart{
+    width:90%;
+    margin:50px auto;
+    background:#1f2937;
+    border-radius:20px;
+    padding:30px;
+}
+
+.cart h2{
+    margin-bottom:20px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.quantity{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.quantity button{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#fbbf24;
+    cursor:pointer;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:36px;
+}
+
+nav{
+display:none;
+}
+
+.carousel-container{
+width:100%;
+}
+
+.card{
+width:160px;
+height:250px;
+margin-left:-80px;
+margin-top:-125px;
+}
+
+.card img{
+height:180px;
+}
+
+#product-details{
+width:95%;
+}
+
+#product-details img{
+width:220px;
+}
+
+}
